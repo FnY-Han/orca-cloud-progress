@@ -1,0 +1,107 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-cloud-progress",
+  "name": "云端任务进度",
+  "version": "1.0.0",
+  "description": "Orca 常驻状态栏与右侧边栏云端任务进度看板：实时心跳、同项目多版本合并、关键产出物中文解释、HTML/视频/图片/Markdown 直开 Orca 内置标签页、持久化确认已审与一键跳回原对话。",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "orca-cloud-progress",
+        "title": "云端任务进度",
+        "icon": "cloud",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "cloudProgress.openPanel",
+        "title": "云端任务进度：打开或收起右侧栏"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cloudProgress.openPanel",
+        "key": "Mod+Alt+C"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "cloud-progress-status",
+        "text": "云端进度",
+        "icon": "cloud",
+        "tone": "neutral",
+        "tooltip": "点击或按 Ctrl+Alt+C / Cmd+Alt+C 打开云端任务进度侧边栏",
+        "command": "cloudProgress.openPanel"
+      }
+    ],
+    "settings": [
+      {
+        "key": "apiUrl",
+        "title": "本地看板接口地址",
+        "description": "实时看板 JSON 接口地址（默认 http://127.0.0.1:7790/api/board），离线时自动降级读取本地 jobs.json 或演示数据。",
+        "type": "string",
+        "default": "http://127.0.0.1:7790/api/board"
+      },
+      {
+        "key": "jobsPath",
+        "title": "本地 jobs.json 路径（可选）",
+        "description": "离线快照或纯文件模式下的任务账本 JSON 路径，留空时优先连接上方接口。",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "allowedRoot",
+        "title": "允许打开的本地产物根目录（可选）",
+        "description": "安全白名单目录，留空默认限制在当前用户主目录内。",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "demoMode",
+        "title": "未连接本地服务时显示演示数据",
+        "description": "开启后，如果本机尚未启动看板服务也未配置 jobs.json，将展示内置示例数据方便体验全部交互。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "showCompleted",
+        "title": "显示「已完成 / 空闲」分组",
+        "description": "开启后在列表底部显示可折叠的历史与已审任务；关闭则只看待审核、等待处理和进行中。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "notifyOnReady",
+        "title": "新成品进入「待审核」时弹窗提醒",
+        "description": "默认关闭，不打扰专注工作；开启后有新任务进入待审核时弹出桌面通知。",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}

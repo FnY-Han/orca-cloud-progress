@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "service": "示例本地桥接服务",
+  "cloud_telemetry": {
+    "runs": [
+      {
+        "workflow": "render",
+        "title": "Render 20260412-product-launch-full",
+        "status": "in_progress",
+        "started_at": "2026-04-12T10:15:00+08:00",
+        "url": "https://github.com/your-org/your-repo/actions/runs/10001"
+      }
+    ],
+    "render_commits": []
+  },
+  "jobs": {
+    "20260412-product-launch-sample": {
+      "route": {
+        "title": "新品发布竖屏 15 秒首样",
+        "mode": "video",
+        "bot": "project",
+        "project": "./demo-outputs/product-launch-video"
+      },
+      "stage": "已回传",
+      "sent": "2026-04-12T09:20:00+08:00",
+      "returned": "2026-04-12T09:42:00+08:00",
+      "project_delivery": "./demo-outputs/product-launch-video/sample",
+      "checks": {
+        "视频": [{ "width": 1080, "height": 1920, "seconds": 15.2 }],
+        "隐私红线": "通过"
+      },
+      "hashes": {
+        "product-launch-sample-Main.mp4": "demo-hash-1",
+        "keyframes_12.jpg": "demo-hash-2",
+        "DELIVERY.md": "demo-hash-3"
+      }
+    },
+    "20260412-product-launch-full": {
+      "route": {
+        "title": "新品发布 2 分钟正式全片",
+        "mode": "video",
+        "bot": "project",
+        "project": "./demo-outputs/product-launch-video"
+      },
+      "stage": "待回件",
+      "sent": "2026-04-12T10:08:00+08:00"
+    },
+    "20260412-weekly-deep-article": {
+      "route": {
+        "title": "AI 工作流拆解｜深度图文长文",
+        "mode": "gzh",
+        "bot": "project",
+        "project": "./demo-outputs/weekly-deep-article"
+      },
+      "stage": "已回传",
+      "sent": "2026-04-12T08:30:00+08:00",
+      "returned": "2026-04-12T09:10:00+08:00",
+      "project_delivery": "./demo-outputs/weekly-deep-article/final",
+      "checks": {
+        "正文汉字": 3860,
+        "齐套": 3,
+        "隐私红线": "通过"
+      },
+      "hashes": {
+        "终稿-完整预览页.html": "demo-hash-4",
+        "终稿-公众号粘贴版.html": "demo-hash-5",
+        "article.md": "demo-hash-6"
+      }
+    }
+  }
+}
