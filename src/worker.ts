@@ -397,7 +397,7 @@ function buildStatusBarPayload(snap: BoardSnapshot) {
       icon: 'activity' as const,
       tone: 'accent' as const,
       text: `云端 ${running} 进行中${extra}`,
-      tooltip: `进行中 ${running}｜待审核 ${review}｜等待处理 ${action}（点击或按 Ctrl+Alt+C 打开）`
+      tooltip: `进行中 ${running}｜待审核 ${review}｜任务卡死，需要帮助 ${action}（点击或按 Ctrl+Alt+C 打开）`
     }
   }
   if (action > 0) {
@@ -405,8 +405,8 @@ function buildStatusBarPayload(snap: BoardSnapshot) {
       id: STATUS_BAR_ID,
       icon: 'warning' as const,
       tone: 'danger' as const,
-      text: `云端 ${action} 需处理`,
-      tooltip: `等待处理 ${action}｜待审核 ${review}（点击或按 Ctrl+Alt+C 打开）`
+      text: `云端 ${action} 卡住需帮助`,
+      tooltip: `任务卡死，需要帮助 ${action}｜待审核 ${review}（点击或按 Ctrl+Alt+C 打开）`
     }
   }
   if (review > 0) {

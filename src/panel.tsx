@@ -41,7 +41,7 @@ const GROUP_CONFIG: Array<{
   emptyText: string
 }> = [
   { key: 'pending_review', label: '待审核', defaultOpen: true, emptyText: '暂无待审核的新成品' },
-  { key: 'action_needed', label: '等待处理', defaultOpen: true, emptyText: '全部正常，当前无异常卡点' },
+  { key: 'action_needed', label: '任务卡死，需要帮助', defaultOpen: true, emptyText: '全部正常，当前无异常卡点' },
   { key: 'running', label: '进行中', defaultOpen: true, emptyText: '当前没有正在云端运行的任务' },
   { key: 'completed', label: '已完成 / 空闲', defaultOpen: false, emptyText: '暂无历史完成记录' }
 ]
@@ -299,7 +299,7 @@ function TaskDetailView({ card, isBusy }: { card: BridgeCard; isBusy: boolean })
       </Row>
 
       {card.group === 'action_needed' ? (
-        <Callout tone="danger" title="需要处理" icon="warning">
+        <Callout tone="danger" title="任务卡死，需要帮助" icon="warning">
           <Text size="xs">{card.issueText || card.subtitle}</Text>
         </Callout>
       ) : (
